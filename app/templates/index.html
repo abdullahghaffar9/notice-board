@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notice Board</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0; background: #f4f6f8; color: #1c2733; }
+header { background: #1f3a5f; color: #fff; padding: 14px 24px; }
+h1 { font-size: 22px; margin: 0; }
+main { max-width: 760px; margin: 24px auto; padding: 0 16px; }
+form.new, article { background: #fff; border: 1px solid #d9e0e7; border-radius: 6px; padding: 16px; margin-bottom: 14px; }
+label { display: block; font-weight: 600; margin-bottom: 10px; }
+input, textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; padding: 8px; border: 1px solid #8495a6; border-radius: 4px; }
+button { font: inherit; padding: 7px 16px; border: 0; border-radius: 4px; background: #1f3a5f; color: #fff; cursor: pointer; }
+article h2 { font-size: 18px; margin: 0; }
+article button { background: #a12b2b; }
+time, footer { color: #56636f; font-size: 14px; }
+.error { background: #fdecec; border-left: 4px solid #a12b2b; padding: 10px 14px; }
+footer { text-align: center; padding: 16px; }
+</style>
+</head>
+<body>
+<header><h1>Notice Board</h1></header>
+<main>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form class="new" method="post" action="/notices" novalidate>
+<label>Title <input name="title" maxlength="100"></label>
+<label>Message <textarea name="body" rows="3" maxlength="1000"></textarea></label>
+<button id="post">Post notice</button>
+</form>
+{% for id, title, body, created in notices %}
+<article>
+<h2>{{ title }}</h2>
+<p>{{ body }}</p>
+<time>{{ created.strftime("%d %b %Y, %H:%M UTC") }}</time>
+<form method="post" action="/notices/{{ id }}/delete"><button aria-label="Delete {{ title }}">Delete</button></form>
+</article>
+{% else %}
+<p id="empty">No notices yet.</p>
+{% endfor %}
+</main>
+<footer>Served by {{ host }}</footer>
+</body>
+</html>
