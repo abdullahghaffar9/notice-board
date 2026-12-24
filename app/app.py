@@ -1,5 +1,4 @@
 """Notice Board: a small web application that stores notices in PostgreSQL."""
-import json
 import mmap
 import os
 import socket
