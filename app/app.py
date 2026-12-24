@@ -48,7 +48,7 @@ def add_notice():
     title = request.form.get("title", "").strip()
     body = request.form.get("body", "").strip()
     if not title or not body:
-        return page("Please complete the form.", 400)
+        return page("Title and message are both required.", 400)
     if len(title) > 100 or len(body) > 1000:
         return page("The title or message is too long.", 400)
     query("INSERT INTO notices (title, body) VALUES (%s, %s)", (title, body))
