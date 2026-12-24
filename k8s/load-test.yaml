@@ -1,0 +1,22 @@
+# 60 visitors at a time, each holding 10 MB in a web pod for 10 seconds.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: memory-load
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 240
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: load
+          image: busybox:1.37
+          command:
+            - sh
+            - -c
+            - |
+              for i in $(seq 60); do
+                while true; do wget -q -O /dev/null -T 30 http://notice-web/load || sleep 1; done &
+              done
+              wait
