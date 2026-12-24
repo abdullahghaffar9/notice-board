@@ -28,7 +28,7 @@ pipeline {
             }
             post {
                 always {
-                    recordIssues tools: [flake8(pattern: 'reports/flake8.txt')]
+                    recordIssues enabledForFailure: true, tools: [flake8(pattern: 'reports/flake8.txt')]
                     archiveArtifacts artifacts: 'reports/flake8.txt', allowEmptyArchive: true
                 }
             }
